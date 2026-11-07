@@ -19,7 +19,7 @@
 
 ## 内容归属与存储（2026-11-07）
 
-Fantasy 资料与相关技能已从 MediaPlatform 全部迁入本项目。旧资料保存在被 Git 忽略的 `content/media-platform/`，新资料放 `content/daily/`；Git 只保存程序、技能与说明。网站正文保存在 D1，Word 与每日封面保存在 R2，详情页可下载已上传的 Word。迁移范围、校验与存储规则见 [内容说明](docs/CONTENT.md)。
+Fantasy 资料与相关技能已从 MediaPlatform 全部迁入本项目。旧资料保存在被 Git 忽略的 `content/media-platform/`，新资料放 `content/daily/`；Git 只保存程序、技能与说明。网站正文保存在 D1，Word 与每日封面保存在 R2，详情页可下载已上传的 Word。迁移范围、校验与存储规则见 [内容说明](docs/CONTENT.md)。同日已清理旧每日封面等生成内容的Git历史，`.git`由约57MB缩至42MB；其他电脑需重新克隆，旧历史另有完整备份。
 
 ## 每日简报（2026-10-19）
 
@@ -77,7 +77,7 @@ npm run build:vercel
 
 ## Sites 发布
 
-`.openai/hosting.json` 已绑定现有 Fantasy - All Timeline 项目。沿用 Sites 插件的 source workflow、构建和发布步骤；不要再次创建项目。`build/` 与 `scripts/` 中的 Sites 集成来自官方 starter。每日简报使用 D1 `DB` 和服务端秘密值 `BRIEFING_PUBLISH_TOKEN_SHA256`，Word 和每日封面使用 R2 `BUCKET`。网站访问范围由 Sites 控制台管理。
+`.openai/hosting.json` 已绑定现有 Fantasy - All Timeline 项目。沿用 Sites 插件的 source workflow、构建和发布步骤；不要再次创建项目。`build/` 与 `scripts/` 中的 Sites 集成来自官方 starter。每日简报使用 D1 `DB` 和服务端秘密值 `BRIEFING_PUBLISH_TOKEN_SHA256`，Word 和每日封面使用 R2 `BUCKET`。网站访问范围由 Sites 控制台管理。Git历史清理后，程序发布使用独立发布目录，避免把托管端旧历史接回GitHub主仓库，详见 [发布与历史隔离说明](docs/CONTENT.md#后续网站源码发布)。
 
 ## 后续部署 Vercel
 

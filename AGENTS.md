@@ -57,3 +57,14 @@ available. This authorizes ordinary daily content publication without asking
 again; an explicit draft-only/local-only request overrides it. It does not authorize
 publishing private reports, deploying unrelated source changes, creating new
 schedules, or sending external messages.
+
+## Cleaned Git history
+
+The GitHub history was cleaned on 2026-11-07 to remove daily covers and generated
+content. Keep these assets in ignored local content/ and website D1/R2 storage.
+Do not fetch or merge legacy hosting-source history into this checkout. For a
+source deployment, open the same Site in a separate ignored publishing directory
+using the Sites workflow, then sync the final tracked source from this checkout
+without its .git, local content, dependencies or runtime state. Build and publish
+there. See docs/CONTENT.md for the backup and publishing guidance. Daily content
+publication continues through the protected API and needs no source deployment.
