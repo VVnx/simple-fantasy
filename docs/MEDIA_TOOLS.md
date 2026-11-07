@@ -9,7 +9,7 @@
 | `/posters` | 季前赛海报，个人观察编辑、自动续页、单张 PNG、整期 ZIP、报告导入/备份 | `nba-preseason-cards` |
 | `/publications` | 30 队文章登记、原预测首发、选秀计划原图、搜索、编辑和备份 | `yahoo-fantasy-publish-board` |
 
-源项目位于用户授权的 MediaPlatform 仓库 `projects/`。迁移只复制这些工具的代码、展示资料和必需图片，不修改源仓库。
+2026-11-07 原始资料已从 MediaPlatform 完整迁入本项目被忽略的 `content/media-platform/projects/`。后续统一在本项目维护，详见 [内容说明](CONTENT.md)。
 
 ## 数据与保存
 
@@ -30,7 +30,7 @@
 重新复制源工具可运行：
 
 ```sh
-python3 scripts/migrate-media-tools.py --source /path/to/mediaplatform
+python3 scripts/migrate-media-tools.py
 ```
 
 该脚本会更新独立工具、配图、历史报告和发布登记验证逻辑；应检查差异后再发布。海报渲染与网页组件由本仓库维护。

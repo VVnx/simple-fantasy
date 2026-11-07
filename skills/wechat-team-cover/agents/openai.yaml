@@ -1,0 +1,4 @@
+interface:
+  display_name: "微信公众号球队封面"
+  short_description: "生成 2.35:1、无人物无文字、具有球队辨识度的公众号系列封面"
+  default_prompt: "使用 $wechat-team-cover 为指定球队生成 2.35:1 的微信公众号封面，不要人物和文字。"

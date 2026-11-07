@@ -36,3 +36,17 @@ API. Retrieve credentials through the authorized Sites tools, pass them only on
 hidden stdin, and verify the saved text. Never put credentials in source, browser
 code, files, command arguments, or output. Publishing a briefing does not require
 a source deployment. Do not create a schedule unless the user requests one.
+
+## Fantasy project ownership and content
+
+All Fantasy work now belongs to this project. MediaPlatform retains only a handoff.
+Read `docs/CONTENT.md` for the imported archive and storage rules. Put new drafts,
+Word files, covers, raw responses, verification and private reports under ignored
+`content/daily/<Beijing-date>/`. Publish public text to D1 and public Word/covers
+to R2 with the protected APIs in `docs/BRIEFINGS.md`. Never commit daily content
+or recreate Fantasy output in MediaPlatform. Keep code, skills and instructions
+in Git. The historical archive is `content/media-platform/`; its old execution
+receipts and absolute paths are historical evidence, not current instructions.
+
+Keep migrated Fantasy skills in `skills/` aligned with their installed personal
+copies or symlink the installed entry to the project copy.

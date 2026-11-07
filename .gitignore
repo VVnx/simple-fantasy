@@ -58,3 +58,17 @@ next-env.d.ts
 *.tsbuildinfo
 playwright-report/
 test-results/
+
+# Editorial content and imported archive live outside version control.
+/content/
+/reports/
+/raw/
+/posts/
+/public/briefing-covers/
+*.docx
+*.pdf
+
+# Python skill runtime caches
+__pycache__/
+*.py[cod]
+.pytest_cache/

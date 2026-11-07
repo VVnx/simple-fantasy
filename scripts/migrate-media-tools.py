@@ -1,4 +1,4 @@
-"""Copy the four Fantasy tools from a user-selected MediaPlatform checkout.
+"""Copy the four Fantasy tools from a local Fantasy archive.
 Only the tool documents, required images, and display data are included.
 """
 import argparse
@@ -10,7 +10,7 @@ import re
 import shutil
 
 parser = argparse.ArgumentParser()
-parser.add_argument('--source', type=Path, required=True)
+parser.add_argument('--source', type=Path, default=Path(__file__).resolve().parents[1] / 'content/media-platform')
 args = parser.parse_args()
 root = Path(__file__).resolve().parents[1]
 source = args.source / 'projects'

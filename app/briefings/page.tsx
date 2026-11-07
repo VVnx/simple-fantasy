@@ -10,6 +10,7 @@ import {structureBriefing,hasBriefingStructure} from '@/lib/briefing-structure';
 import JsonLd from '@/components/json-ld';
 import { BriefingError, validBriefingDate, validateBriefingDate, type BriefingList, type BriefingView } from '@/lib/briefings';
 import { getBriefingList, getBriefingView } from '@/lib/data/briefings';
+import { assetInfo } from '@/lib/data/briefing-assets';
 import { getBriefingCover } from '@/lib/briefing-covers';
 import { articleStructuredData, briefingMetadata, briefingPath, BRIEFINGS_DESCRIPTION, pageMetadata, SITE_NAME, siteUrl } from '@/lib/seo';
 
@@ -26,7 +27,7 @@ export async function generateMetadata({searchParams}: Props): Promise<Metadata>
     try { view = await readBriefing(date); }
     catch { return {title:'简报暂时无法读取 | All Timeline',robots:{index:false,follow:true},alternates:{canonical:null}}; }
     if (!view.briefing) notFound();
-    return briefingMetadata(view.briefing);
+    return briefingMetadata(view.briefing, await getBriefingCover(view.briefing));
   }
   if (before !== undefined && (typeof before !== 'string' || !validBriefingDate(before))) {
     return {title:'简报日期无效 | All Timeline',robots:{index:false,follow:true},alternates:{canonical:null}};
@@ -54,7 +55,7 @@ export default async function BriefingsPage({searchParams}: Props) {
   }
   const briefing = view?.briefing;
   if (isDetail && !error && !briefing) notFound();
-  const cover = briefing ? getBriefingCover(briefing.date) : undefined;
+  const [cover, word] = briefing ? await Promise.all([getBriefingCover(briefing), assetInfo(briefing,'word')]) : [undefined, null];
   const structured=briefing?structureBriefing(briefing):undefined;
   const showStructure=structured&&hasBriefingStructure(structured);
   const original=briefing&&<>{cover&&<figure className="briefing-cover"><img src={cover.src} alt={cover.alt} width={cover.width} height={cover.height} decoding="async"/><figcaption><a href={cover.src} download={`NBA-Fantasy-${briefing.date}-cover.png`}>下载封面 ↓</a></figcaption></figure>}<div className="briefing-content">{briefing.content}</div></>;
@@ -66,7 +67,7 @@ export default async function BriefingsPage({searchParams}: Props) {
       </div>
       {error ? <div className="briefings-empty" role="alert"><p>{error}</p><a href="/briefings">返回列表</a></div>
         : isDetail ? <>
-          {briefing ? <><JsonLd data={articleStructuredData(briefing)}/>
+          {briefing ? <><JsonLd data={articleStructuredData(briefing, cover)}/>
           <JsonLd data={{'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:[
             {'@type':'ListItem',position:1,name:SITE_NAME,item:siteUrl('/')},
             {'@type':'ListItem',position:2,name:'每日简报',item:siteUrl('/briefings')},
@@ -77,6 +78,7 @@ export default async function BriefingsPage({searchParams}: Props) {
               <time dateTime={briefing.date}>{briefing.date}</time>
               <h1>{briefing.title}</h1>
             </header>
+            {word && <a className="briefing-card-link" href={`/api/briefing-assets?date=${briefing.date}&kind=word`} download>下载 Word 版 ↓</a>}
             <a className="briefing-card-link" href={`/player-cards?date=${addDays(briefing.date,-1)}`}>制作当天球员数据卡片 ↗</a>
             <a className="briefing-card-link" href={`/surprise-board?date=${briefing.date}`}>拖拽惊喜球员榜 ↗</a>
             {showStructure?<BriefingMatchView data={structured!} original={original}/>:original}

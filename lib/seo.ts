@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { getBriefingCover } from './briefing-covers';
+import type { BriefingCover } from './briefing-covers';
 import type { Briefing } from './briefings';
 
 export const SITE_URL = 'https://www.alltimeline.com';
@@ -31,10 +31,9 @@ export function briefingDescription(content: string): string {
   return characters.length > 150 ? `${characters.slice(0,149).join('')}…` : text;
 }
 
-export function briefingMetadata(briefing: Briefing): Metadata {
+export function briefingMetadata(briefing: Briefing, cover?: BriefingCover): Metadata {
   const description = briefingDescription(briefing.content);
   const base = pageMetadata(briefing.title, description, briefingPath(briefing.date));
-  const cover = getBriefingCover(briefing.date);
   const images = cover ? [{url:siteUrl(cover.src), width:cover.width, height:cover.height, alt:cover.alt}] : [];
   return {
     ...base,
@@ -43,9 +42,8 @@ export function briefingMetadata(briefing: Briefing): Metadata {
   };
 }
 
-export function articleStructuredData(briefing: Briefing) {
+export function articleStructuredData(briefing: Briefing, cover?: BriefingCover) {
   const url = siteUrl(briefingPath(briefing.date));
-  const cover = getBriefingCover(briefing.date);
   return {
     '@context':'https://schema.org',
     '@type':'Article',

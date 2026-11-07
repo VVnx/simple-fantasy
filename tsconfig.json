@@ -44,6 +44,9 @@
     "node_modules",
     "examples",
     "dist",
-    ".vinext"
+    ".vinext",
+    "content",
+    "outputs",
+    "work"
   ]
 }

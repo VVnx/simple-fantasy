@@ -2,6 +2,7 @@ import { AsyncLocalStorage } from 'node:async_hooks';
 
 export interface BriefingEnv {
   DB?: D1Database;
+  BUCKET?: R2Bucket;
   BRIEFING_PUBLISH_TOKEN_SHA256?: string;
 }
 

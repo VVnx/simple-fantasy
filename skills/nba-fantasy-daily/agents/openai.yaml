@@ -1,0 +1,4 @@
+interface:
+  display_name: "NBA Fantasy 每日比赛汇总"
+  short_description: "按完整比赛日生成中文十一项联盟日报，分析球员表现、轮换与增删机会"
+  default_prompt: "使用 $nba-fantasy-daily 汇总美东上一自然日的 NBA 常规赛，生成中文 Fantasy 日报。"

@@ -17,6 +17,10 @@
 
 实现：`lib/schedule.ts`（Week、日期与场次）、`lib/data/schedule.ts`（来源适配）、`components/schedule-tool.tsx`（界面）。测试覆盖开赛周、跨年与夏令时的 Week 编号、30 队、跨周背靠背、延期／取消、来源异常与路由参数。
 
+## 内容归属与存储（2026-11-07）
+
+Fantasy 资料与相关技能已从 MediaPlatform 全部迁入本项目。旧资料保存在被 Git 忽略的 `content/media-platform/`，新资料放 `content/daily/`；Git 只保存程序、技能与说明。网站正文保存在 D1，Word 与每日封面保存在 R2，详情页可下载已上传的 Word。迁移范围、校验与存储规则见 [内容说明](docs/CONTENT.md)。
+
 ## 每日简报（2026-10-19）
 
 新增“每日简报”标签页 `/briefings`：纯文字、按日期查看、上一篇/下一篇、保留历史。`PUT /api/briefings?date=YYYY-MM-DD` 接收纯文字正文，以服务端凭证校验发布权限；普通访客只能读。数据存入 Sites D1，持久保留；同一天上传更新该篇。上传方式、认证与本地迁移见 [简报说明](docs/BRIEFINGS.md)。此功能不包含定时生成。
@@ -73,7 +77,7 @@ npm run build:vercel
 
 ## Sites 发布
 
-`.openai/hosting.json` 已绑定现有 Fantasy - All Timeline 项目。沿用 Sites 插件的 source workflow、构建和发布步骤；不要再次创建项目。`build/` 与 `scripts/` 中的 Sites 集成来自官方 starter。每日简报使用 D1 `DB` 和服务端秘密值 `BRIEFING_PUBLISH_TOKEN_SHA256`，不使用 R2。网站访问范围由 Sites 控制台管理。
+`.openai/hosting.json` 已绑定现有 Fantasy - All Timeline 项目。沿用 Sites 插件的 source workflow、构建和发布步骤；不要再次创建项目。`build/` 与 `scripts/` 中的 Sites 集成来自官方 starter。每日简报使用 D1 `DB` 和服务端秘密值 `BRIEFING_PUBLISH_TOKEN_SHA256`，Word 和每日封面使用 R2 `BUCKET`。网站访问范围由 Sites 控制台管理。
 
 ## 后续部署 Vercel
 

@@ -1,6 +1,5 @@
 import type { MetadataRoute } from 'next';
 import { getBriefingIndex } from '@/lib/data/briefings';
-import { getBriefingCover } from '@/lib/briefing-covers';
 import { briefingPath, siteUrl } from '@/lib/seo';
 
 export const dynamic = 'force-dynamic';
@@ -20,10 +19,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     {url:siteUrl('/posters')},
     {url:siteUrl('/publications')},
     {url:siteUrl('/briefings'), ...(latestUpdate ? {lastModified:latestUpdate} : {})},
-    ...briefings.map(item=>{
-      const cover = getBriefingCover(item.date);
-      return {url:siteUrl(briefingPath(item.date)), lastModified:item.updatedAt,
-        ...(cover ? {images:[siteUrl(cover.src)]} : {})};
-    }),
+    ...briefings.map(item=>({url:siteUrl(briefingPath(item.date)),lastModified:item.updatedAt})),
   ];
 }

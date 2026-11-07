@@ -51,3 +51,7 @@ description: 按用户的中文球迷口吻生成 NBA Fantasy 每日简报，含
 交付前按[惊喜+惊吓评估](references/surprise-and-scare.md#完整覆盖与交付检查)复查每场完整数据：突出的正向贡献、负向伤害和预期落差是否漏人，每位上榜球员是否都有今日表现简介和一句具体上榜原因，DD、TO、A/T及两率出手量是否改变结论。再检查会影响后续阵容的消息是否遗漏，伤病条目有没有同队受益者或有依据的“暂无明确对象”、机会来自哪里、可能贡献哪些数据。补齐关键分析后，再删掉重复的条件、笼统提醒和结尾复述；研究卡片要完整，读者稿只留有用的判断。
 
 交付与网站上传见 [交付和发布](references/publishing.md)。除非用户要求，生成稿件不自动改写现有文章，不自动发布或创建定时任务。用户明确要求上传时，按目标仓库 `AGENTS.md` 与 `docs/BRIEFINGS.md` 使用受保护接口，上传后逐字回读核对。原有“只有授权发布者能写入”的约束保持不变。
+
+## 项目与内容存储
+
+Fantasy 工作统一在独立 `simple-fantasy` 仓库进行，先读 `AGENTS.md`、`docs/CONTENT.md` 和 `docs/BRIEFINGS.md`。新正文、封面、DOCX、核验材料存到被 Git 忽略的 `content/daily/<北京时间日期>/`，旧资料在 `content/media-platform/`。Git 只保存代码、技能与说明，不提交每日内容。用户要求网站同步时，正文写入 D1，定稿的公开 Word 和 PNG 封面通过 `briefing:publish -- --file ... --word ... --cover ...` 写入 R2；不再为每日封面修改代码或重新部署。私人版与研究底稿保留本地。

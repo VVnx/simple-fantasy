@@ -31,7 +31,7 @@ beforeEach(() => {
   for (const file of readdirSync(new URL('../drizzle/', import.meta.url)).filter(file => file.endsWith('.sql')).sort()) {
     sqlite.exec(readFileSync(new URL(`../drizzle/${file}`, import.meta.url), 'utf8'));
   }
-  env = {BRIEFING_PUBLISH_TOKEN_SHA256:digest, DB:{
+  env = {BUCKET:{head:async (key:string) => /^briefings\/2026-10-(17|18|19|20|21)\/cover\.png$/.test(key) ? {customMetadata:{width:'1922',height:'818'}} : null} as unknown as R2Bucket, BRIEFING_PUBLISH_TOKEN_SHA256:digest, DB:{
     prepare:statement,
     batch:(queries:D1PreparedStatement[]) => Promise.all(queries.map(query => query.all())),
   } as unknown as D1Database};

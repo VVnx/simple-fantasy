@@ -1,0 +1,4 @@
+interface:
+  display_name: "Yahoo Fantasy 球队前瞻"
+  short_description: "制作中文 Yahoo Fantasy 球队前瞻、球员数据卡与选秀分层图"
+  default_prompt: "使用 $yahoo-fantasy-team-preview 制作下一支 NBA 球队的 Yahoo Fantasy 选秀计划。"
