@@ -58,3 +58,7 @@
 ```
 
 最后按documents技能运行其 `render_docx.py`，逐页检查。渲染时使用依赖加载器返回的内置LibreOffice，不改用系统版本。检查 `*.verification.json` 的卡片数量、嵌入图片、字体子集及实际文件大小，并逐人核对；这些记录与PNG/PDF是本地校对材料，不作为读者正文交付。
+
+## 比赛小组
+
+默认五部分中，第4部分用 `groups`：`{ "title": "4. 今日比赛", "groups": [{"title":"01  球队A 100 比 99 球队B", "groups":[{"title":"小惊喜哥", "players":[...]},{"title":"小惊吓哥", "players":[...]}]}] }`。`groups`可递归，每层均可含 `paragraphs`、`players`；空组直接省略。伤病用 `injury_heading: "5. 伤病更新"`。根对象可设置 `repeat_player_labels: true` 为需要脱离图片阅读的版本额外加姓名；默认不重复卡片上的姓名。

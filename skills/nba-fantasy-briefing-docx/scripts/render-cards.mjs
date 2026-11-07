@@ -13,7 +13,8 @@ const require=createRequire(path.join(path.resolve(args['node-modules']),'packag
 const {chromium}=require('playwright'),sharp=require('sharp');
 const data=JSON.parse(await fs.readFile(path.resolve(args.input),'utf8'));
 if(!data.title||!/^\d{4}-\d{2}-\d{2}$/.test(data.publication_date)||!Array.isArray(data.sections))throw new Error('Missing article title, publication_date or sections');
-const players=data.sections.flatMap(s=>s.players||[]),seen=new Set();
+const collect=sections=>sections.flatMap(s=>[...(s.players||[]),...collect(s.groups||[])]);
+const players=collect(data.sections),seen=new Set();
 for(const p of players){
   if(!p.name||!p.team||!p.comment||!/^#[0-9a-f]{6}$/i.test(p.color)||!/^\d{4}-\d{2}-\d{2}$/.test(p.date)||!/^\d+(?:\.\d+|:[0-5]\d)?$/.test(String(p.minutes)))throw new Error(`Incomplete player: ${p.name||'unknown'}`);
   if(p.id&&!/^\d{1,12}$/.test(p.id))throw new Error(`Invalid player ID: ${p.name}`);

@@ -48,7 +48,7 @@ def main():
     style('Normal',11)
     title=style('Title',21,True,blue);title.keep_with_next=True;title.space_after=Pt(5)
     sub=style('Subtitle',10);sub.keep_with_next=True;sub.space_after=Pt(9)
-    for name,size in [('Heading 1',15),('Heading 2',12)]:
+    for name,size in [('Heading 1',15),('Heading 2',12),('Heading 3',11)]:
         heading=style(name,size,False,blue);heading.keep_with_next=True;heading.space_before=Pt(8);heading.space_after=Pt(5)
     footer=sec.footer.paragraphs[0];footer.alignment=WD_ALIGN_PARAGRAPH.RIGHT
     footer.add_run('第 ').font.size=Pt(8);field=OxmlElement('w:fldSimple');field.set(qn('w:instr'),'PAGE');footer._p.append(field);footer.add_run(' 页').font.size=Pt(8)
@@ -74,10 +74,10 @@ def main():
         add_text(p,text);return p
 
     add_text(doc.add_paragraph(style='Title'),data['title'])
-    add_text(doc.add_paragraph(style='Subtitle'),data.get('subtitle') or f'{year}年{month}月{day}日')
+    if data.get('subtitle',True):add_text(doc.add_paragraph(style='Subtitle'),data.get('subtitle') or f'{year}年{month}月{day}日')
     expected_cards=[]
-    for section in data.get('sections',[]):
-        if section.get('title'):add_text(doc.add_paragraph(style='Heading 1'),section['title'])
+    def render_section(section,level=1):
+        if section.get('title'):add_text(doc.add_paragraph(style=f'Heading {min(level,3)}'),section['title'])
         for text in section.get('paragraphs',[]):paragraph(text)
         for player in section.get('players',[]):
             card=Path(player['card_file']);label=player.get('label') or player.get('chineseName') or player['name']
@@ -89,8 +89,10 @@ def main():
             s=player['stats']
             picture._inline.docPr.set('title',label+' 当日球员数据卡')
             picture._inline.docPr.set('descr',f"{label} {player['team']} {player['date']} {player['minutes']}分钟 {s['pts']}分{s['reb']}板{s['ast']}助 三分{s['three']} 投篮{s['fgm']}/{s['fga']} 罚球{s['ftm']}/{s['fta']} {s['st']}断{s['blk']}帽{s['to']}失误")
-            p=paragraph(player['comment'],label);p.paragraph_format.space_before=Pt(3);p.paragraph_format.space_after=Pt(8)
+            p=paragraph(player['comment'],label if data.get('repeat_player_labels') else None);p.paragraph_format.space_before=Pt(3);p.paragraph_format.space_after=Pt(8)
             expected_cards.append(label)
+        for group in section.get('groups',[]):render_section(group,level+1)
+    for section in data.get('sections',[]):render_section(section)
     if data.get('injuries'):
         add_text(doc.add_paragraph(style='Heading 1'),data.get('injury_heading','一些伤病更新'))
         for item in data['injuries']:paragraph(item['text'],item.get('team'))
