@@ -50,3 +50,10 @@ receipts and absolute paths are historical evidence, not current instructions.
 
 Keep migrated Fantasy skills in `skills/` aligned with their installed personal
 copies or symlink the installed entry to the project copy.
+
+The user's standing instruction from 2026-11-07 is to save finalized public daily
+briefings to the website, including their matching public Word and PNG cover when
+available. This authorizes ordinary daily content publication without asking
+again; an explicit draft-only/local-only request overrides it. It does not authorize
+publishing private reports, deploying unrelated source changes, creating new
+schedules, or sending external messages.

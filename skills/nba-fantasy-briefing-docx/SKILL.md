@@ -33,3 +33,5 @@ description: 将已核实的中文 NBA Fantasy 简报导出为15MB以内的带�
 ## 项目与内容存储
 
 Fantasy 工作统一在独立 `simple-fantasy` 仓库进行，先读 `AGENTS.md`、`docs/CONTENT.md` 和 `docs/BRIEFINGS.md`。新正文、封面、DOCX、核验材料存到被 Git 忽略的 `content/daily/<北京时间日期>/`，旧资料在 `content/media-platform/`。Git 只保存代码、技能与说明，不提交每日内容。用户要求网站同步时，正文写入 D1，定稿的公开 Word 和 PNG 封面通过 `briefing:publish -- --file ... --word ... --cover ...` 写入 R2；不再为每日封面修改代码或重新部署。私人版与研究底稿保留本地。
+
+2026-11-07 用户已授权本项目后续定稿公开日报默认入站：保存正文到 D1，同时上传匹配的公开 Word 和已有 PNG 封面到 R2，无需每次重复确认。明确仅本地/草稿时遵从；私人版不公开，不因此创建定时任务或发送外部消息。
