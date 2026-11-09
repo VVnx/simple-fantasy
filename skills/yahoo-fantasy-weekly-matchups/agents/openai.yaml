@@ -1,0 +1,4 @@
+interface:
+  display_name: "Yahoo Fantasy 每周对阵表"
+  short_description: "从已登录 Chrome 整理 Yahoo 周统计，生成十一项全联盟假设对阵 Excel"
+  default_prompt: "使用 $yahoo-fantasy-weekly-matchups 读取我已登录 Chrome 中的 Yahoo 联盟上周数据，按原模板生成每周对阵表。"
